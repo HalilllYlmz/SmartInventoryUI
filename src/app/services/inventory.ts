@@ -7,7 +7,7 @@ import { Device } from '../models/device.model';
   providedIn: 'root',
 })
 export class Inventory {
-  private apiUrl = 'https://localhost:7181/api/devices';
+  private apiUrl = 'http://localhost:5113/api/devices';
 
   constructor(private http: HttpClient) {}
 

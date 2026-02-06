@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Device } from '../../models/device.model';
 import { Inventory } from '../../services/inventory';
@@ -13,7 +13,7 @@ import { Inventory } from '../../services/inventory';
 export class DeviceList implements OnInit {
   devices: Device[] = [];
 
-  constructor(private inventoryService: Inventory) {}
+  constructor(private inventoryService: Inventory, private cdr: ChangeDetectorRef) {}
 
   ngOnInit(): void {
     this.loadDevices();
@@ -24,6 +24,7 @@ export class DeviceList implements OnInit {
       next: (data) => {
         this.devices = data;
         console.log('Veriler geldi:', data);
+        this.cdr.detectChanges();
       },
       error: (err) => console.error('Hata oluştu:', err),
     });
