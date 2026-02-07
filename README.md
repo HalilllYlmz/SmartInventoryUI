@@ -1,59 +1,102 @@
-# SmartInventoryUI
+# Smart Inventory Management UI
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.1.2.
+Bu proje, fabrika ve depo envanter takibi için geliştirilmiş modern bir web arayüzüdür. **Angular** (Standalone Components) mimarisi ile geliştirilmiş olup, gerçek zamanlı sensör takibi ve cihaz yönetimi özelliklerine sahiptir.
 
-## Development server
+![Angular](https://img.shields.io/badge/Angular-DD0031?style=for-the-badge&logo=angular&logoColor=white)
+![TailwindCSS](https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-007ACC?style=for-the-badge&logo=typescript&logoColor=white)
+![SignalR](https://img.shields.io/badge/SignalR-dotnet?style=for-the-badge&logo=dotnet&logoColor=white)
 
-To start a local development server, run:
+## Özellikler
 
-```bash
-ng serve
-```
+- **📊 Canlı Dashboard:** SignalR (WebSocket) üzerinden gelen sıcaklık verilerini anlık olarak gösteren dinamik ibre (Gauge).
+- **📝 Cihaz Yönetimi (CRUD):**
+  - Cihazları listeleme, ekleme, düzenleme ve silme.
+  - Sayfa yenilenmeden çalışan **Modal (Popup)** tabanlı form yapısı.
+- **⚡ Validasyonlar:**
+  - Reactive Forms ile güçlü veri doğrulama.
+  - **Benzersiz Seri No:** Aynı seri numarasına sahip cihaz eklenmesini engelleyen akıllı kontrol.
+- **🎨 Modern Tasarım:** Tailwind CSS ile oluşturulmuş responsive (mobil uyumlu) arayüz.
+- **🛣️ Routing:** Sayfalar arası hızlı geçiş (Dashboard, Cihazlar vb.).
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## Kullanılan Teknolojiler
 
-## Code scaffolding
+- **Frontend Framework:** Angular 17+ (Standalone Components)
+- **Styling:** Tailwind CSS
+- **Real-time Communication:** Microsoft SignalR Client
+- **State Management:** RxJS & Signals
+- **Icons:** Heroicons (SVG)
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## ⚙️ Kurulum ve Çalıştırma
 
-```bash
-ng generate component component-name
-```
+Projeyi yerel makinenizde çalıştırmak için aşağıdaki adımları izleyin.
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+### 1. Projeyi Klonlayın
 
 ```bash
-ng test
+git clone "https://github.com/HalilllYlmz/SmartInventoryUI.git"
+cd smart-inventory-ui
 ```
 
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
+### 2. Bağımlılıkları Yükleyin
 
 ```bash
-ng e2e
+npm install
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+### 3. Backend Bağlantısını Kontrol Edin
 
-## Additional Resources
+Uygulamanın düzgün çalışması için .NET tabanlı API'nin çalışıyor olması gerekir. src/app/services/signalr.ts ve inventory.ts dosyalarındaki API URL'lerinin (örn: http://localhost:5113) backend portunuzla eşleştiğinden emin olun.
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+### 4. Uygulamayı Başlatın
+
+```bash
+npm start
+```
+
+## Proje Klasör Yapısı (Özet)
+
+    src/
+    ├── app/
+    │ ├── components/
+    │ │ ├── navbar/
+    │ │ ├── sidebar/
+    │ │ └── temperature-gauge/
+    │ ├── models/
+    │ ├── pages/
+    │ │ ├── dashboard/
+    │ │ └── device-list/
+    │ ├── services/
+    │ │ ├── signalr.ts
+    │ │ └── inventory.ts
+    │ └── app.routes.ts
+    └── styles.css
+
+## Ekran Görüntüleri
+
+Projenin arayüz akışı aşağıdadır:
+
+### 1. Ana Liste Görünümü
+
+Tüm cihazların listelendiği ve durumlarının (Aktif/Pasif) takip edildiği ana ekran.
+
+![Cihaz Listesi](./images/list.png)
+
+---
+
+### 2. Cihaz Yönetimi
+
+|                      Yeni Cihaz Ekleme                       |                          Cihaz Güncelleme                           |
+| :----------------------------------------------------------: | :-----------------------------------------------------------------: |
+| <img src="./images/add.png" width="100%" alt="Ekleme Formu"> | <img src="./images/update.png" width="100%" alt="Güncelleme Formu"> |
+|                 _Validasyonlu Ekleme Formu_                  |                    _Mevcut Verilerle Düzenleme_                     |
+
+---
+
+### 3. Durum Bildirimleri
+
+Sistem durumuna göre kullanıcıya verilen anlık geri bildirimler.
+
+|                           Yüksek Sıcaklık                            |                            Normal Durum                            |
+| :------------------------------------------------------------------: | :----------------------------------------------------------------: |
+| <img src="./images/critical.png" width="100%" alt="Kritik Bildirim"> | <img src="./images/normal.png" width="100%" alt="Normal Bildirim"> |
