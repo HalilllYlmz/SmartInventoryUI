@@ -32,9 +32,13 @@
           type="text"
           id="serialNumber"
           formControlName="serialNumber"
+          [class.border-red-500]="errorMessage"
           class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:ring-2 focus:ring-blue-500"
           placeholder="Örn: SN-2024-001"
         />
+        <p *ngIf="errorMessage" class="text-red-600 text-xs font-bold italic mt-1">
+          {{ errorMessage }}
+        </p>
       </div>
 
       <div class="flex gap-4 mb-6">

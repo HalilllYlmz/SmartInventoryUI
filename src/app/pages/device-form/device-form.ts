@@ -15,6 +15,7 @@ export class DeviceForm implements OnInit {
   deviceForm: FormGroup;
   isEditMode = false;
   deviceId: number | null = null;
+  errorMessage: string = '';
 
   constructor(
     private fb: FormBuilder,
@@ -48,7 +49,7 @@ export class DeviceForm implements OnInit {
 
       this.deviceForm.patchValue({
         deviceName: data.deviceName,
-        serialNumber: data.serialNumber,
+        serialNumber: data.serialNumber, // Seri no buraya gelir
         status: data.status,
         lastMaintenanceDate: formattedDate,
       });
@@ -56,18 +57,38 @@ export class DeviceForm implements OnInit {
   }
 
   onSubmit() {
-    if (this.deviceForm.valid) {
-      const deviceData: Device = this.deviceForm.value;
+    if (this.deviceForm.invalid) return;
 
-      if (this.isEditMode && this.deviceId) {
-        this.inventoryService.update(this.deviceId, deviceData).subscribe(() => {
-          this.router.navigate(['/devices']);
-        });
-      } else {
-        this.inventoryService.create(deviceData).subscribe(() => {
-          this.router.navigate(['/devices']);
-        });
+    this.errorMessage = '';
+    const deviceData: Device = this.deviceForm.value;
+    const newSerial = deviceData.serialNumber.trim();
+
+    this.inventoryService.getAll().subscribe((allDevices) => {
+      const duplicateDevice = allDevices.find((d) => d.serialNumber === newSerial);
+
+      if (duplicateDevice) {
+        if (!this.isEditMode) {
+          this.errorMessage = 'Bu seri numarası zaten kullanımda!';
+          return;
+        } else if (this.isEditMode && duplicateDevice.id !== this.deviceId) {
+          this.errorMessage = 'Bu seri numarası başka bir cihazda kayıtlı!';
+          return;
+        }
       }
+
+      this.saveDevice(deviceData);
+    });
+  }
+
+  saveDevice(deviceData: Device) {
+    if (this.isEditMode && this.deviceId) {
+      this.inventoryService.update(this.deviceId, deviceData).subscribe(() => {
+        this.router.navigate(['/devices']);
+      });
+    } else {
+      this.inventoryService.create(deviceData).subscribe(() => {
+        this.router.navigate(['/devices']);
+      });
     }
   }
 }
